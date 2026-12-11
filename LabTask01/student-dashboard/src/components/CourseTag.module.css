@@ -1,0 +1,9 @@
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--tag-color, var(--color-primary));
+}

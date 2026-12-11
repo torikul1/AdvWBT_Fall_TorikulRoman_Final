@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import styles from "./CourseTag.module.css";
 
 export interface CourseTagProps {
   courseName: string;
@@ -11,7 +12,7 @@ function CourseTag({ courseName, color = "#1d4ed8" }: CourseTagProps) {
   } as CSSProperties;
 
   return (
-    <span className="course-tag" style={tagStyle}>
+    <span className={styles.tag} style={tagStyle}>
       {courseName}
     </span>
   );
