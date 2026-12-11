@@ -34,7 +34,7 @@ const STUDENTS: StudentRecord[] = [
   },
   {
     id: "22-46922-1",
-    name: "Nusrat Jahan",
+    name: "Torikul Roman",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Nusrat",
     gpa: 3.92,
     major: "Software Engineering",
@@ -56,7 +56,7 @@ const STUDENTS: StudentRecord[] = [
   },
   {
     id: "22-47109-1",
-    name: "Maliha Chowdhury",
+    name: "SK Jabir",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Maliha",
     gpa: 3.79,
     major: "Computer Science",
