@@ -7,9 +7,15 @@ export interface DashboardHeaderProps {
   title: string;
   tagline: string;
   navItems: NavItem[];
+  favoritesCount: number;
 }
 
-function DashboardHeader({ title, tagline, navItems }: DashboardHeaderProps) {
+export default function DashboardHeader({
+  title,
+  tagline,
+  navItems,
+  favoritesCount,
+}: DashboardHeaderProps) {
   return (
     <header className="dashboard-header">
       <div>
@@ -17,19 +23,23 @@ function DashboardHeader({ title, tagline, navItems }: DashboardHeaderProps) {
         <p className="header-tagline">{tagline}</p>
       </div>
 
-      <nav aria-label="Main Navigation">
-        <ul className="nav-list">
-          {navItems.map((item) => (
-            <li key={item.label}>
-              <a href={item.href} className="nav-link">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div className="header-right">
+        <nav aria-label="Main Navigation">
+          <ul className="nav-list">
+            {navItems.map((item) => (
+              <li key={item.label}>
+                <a href={item.href} className="nav-link">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <span className="favorites-pill" aria-live="polite">
+          ♥ Favorites: <strong>{favoritesCount}</strong>
+        </span>
+      </div>
     </header>
   );
 }
-
-export default DashboardHeader;

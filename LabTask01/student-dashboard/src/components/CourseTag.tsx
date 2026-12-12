@@ -6,7 +6,10 @@ export interface CourseTagProps {
   color?: string;
 }
 
-function CourseTag({ courseName, color = "#1d4ed8" }: CourseTagProps) {
+export default function CourseTag({
+  courseName,
+  color = "#1d4ed8",
+}: CourseTagProps) {
   const tagStyle = {
     "--tag-color": color,
   } as CSSProperties;
@@ -17,5 +20,3 @@ function CourseTag({ courseName, color = "#1d4ed8" }: CourseTagProps) {
     </span>
   );
 }
-
-export default CourseTag;

@@ -3,7 +3,7 @@ export interface StatBadgeProps {
   value: string | number;
 }
 
-function StatBadge({ label, value }: StatBadgeProps) {
+export default function StatBadge({ label, value }: StatBadgeProps) {
   return (
     <div className="stat-badge">
       <span className="stat-label">{label}:</span>
@@ -11,5 +11,3 @@ function StatBadge({ label, value }: StatBadgeProps) {
     </div>
   );
 }
-
-export default StatBadge;
