@@ -1,4 +1,4 @@
-// src/components/SearchBar.tsx
+
 import { useStudents } from "../context/StudentContext";
 
 function SearchBar() {
