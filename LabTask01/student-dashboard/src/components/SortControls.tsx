@@ -1,36 +1,28 @@
-"use client";
 
-import type { SortOption } from "../data/students";
+import { useStudents } from "../context/StudentContext";
+import type { SortOption } from "../types/student";
 
-export interface SortControlsProps {
-  sortBy: SortOption;
-  onSortChange: (option: SortOption) => void;
-}
+function SortControls() {
+  const { sortBy, setSortBy } = useStudents();
 
-const SORT_BUTTONS: { value: SortOption; label: string }[] = [
-  { value: "default", label: "Default" },
-  { value: "name-asc", label: "Name (A–Z)" },
-  { value: "gpa-desc", label: "GPA (High to Low)" },
-];
-
-export default function SortControls({
-  sortBy,
-  onSortChange,
-}: SortControlsProps) {
   return (
-    <div className="sort-controls" role="group" aria-label="Sort students">
-      <span className="sort-label">Sort by:</span>
-      {SORT_BUTTONS.map((btn) => (
-        <button
-          key={btn.value}
-          type="button"
-          onClick={() => onSortChange(btn.value)}
-          className={`sort-btn ${sortBy === btn.value ? "sort-btn--active" : ""}`}
-          aria-pressed={sortBy === btn.value}
-        >
-          {btn.label}
-        </button>
-      ))}
+    <div className="control-group">
+      <label htmlFor="student-sort" className="control-label">
+        Sort By
+      </label>
+      <select
+        id="student-sort"
+        className="control-select"
+        value={sortBy}
+        onChange={(e) => setSortBy(e.target.value as SortOption)}
+      >
+        <option value="name-asc">Name (A–Z)</option>
+        <option value="name-desc">Name (Z–A)</option>
+        <option value="gpa-desc">GPA (High to Low)</option>
+        <option value="gpa-asc">GPA (Low to High)</option>
+      </select>
     </div>
   );
 }
+
+export default SortControls;

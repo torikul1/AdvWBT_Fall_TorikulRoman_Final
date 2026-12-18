@@ -1,80 +1,76 @@
-"use client";
-
-import { useState } from "react";
 import CourseTag from "./CourseTag";
 import StatBadge from "./StatBadge";
-import type { CourseItem } from "../data/students";
+import { useStudents } from "../context/StudentContext";
+import type { CourseItem } from "../types/student";
 
-export interface StudentCardProps {
+interface StudentCardProps {
   name: string;
   id: string;
   avatar: string;
   gpa: number;
   major: string;
-  courses: CourseItem[];
-  onToggleFavorite?: (studentId: string, isFavorite: boolean) => void;
+  courses?: CourseItem[];
 }
 
-export default function StudentCard({
+function StudentCard({
   name,
   id,
   avatar,
   gpa,
   major,
-  courses,
-  onToggleFavorite,
+  courses = [],
 }: StudentCardProps) {
-  const [isFavorite, setIsFavorite] = useState<boolean>(false);
-
-  const handleFavoriteClick = () => {
-    const nextState = !isFavorite;
-    setIsFavorite(nextState);
-    onToggleFavorite?.(id, nextState);
-  };
+  const { favorites, toggleFavorite, removeStudent } = useStudents();
+  const isFavorite = favorites.includes(id);
 
   return (
-    <article className={`student-card ${isFavorite ? "student-card--favorite" : ""}`}>
-      <div className="student-top">
-        <img
-          src={avatar}
-          alt={`${name}'s avatar`}
-          className="student-avatar"
-        />
-        <div className="student-info">
-          <h3 className="student-name">{name}</h3>
-          <p className="student-meta">
+    <article className="student-card">
+      <div className="student-card__header">
+        <img src={avatar} alt={name} className="student-card__avatar" />
+        <div className="student-card__identity">
+          <h2 className="student-card__name">{name}</h2>
+          <p className="student-card__info">
             ID: {id} • {major}
           </p>
         </div>
-
         <button
           type="button"
-          onClick={handleFavoriteClick}
           className={`fav-btn ${isFavorite ? "fav-btn--active" : ""}`}
-          aria-pressed={isFavorite}
+          onClick={() => toggleFavorite(id)}
           aria-label={isFavorite ? `Remove ${name} from favorites` : `Add ${name} to favorites`}
-          title={isFavorite ? "Favorited" : "Add to favorites"}
         >
-          {isFavorite ? "♥" : "♡"}
+          {isFavorite ? "★" : "☆"}
         </button>
       </div>
 
-      <div className="student-stats-row">
-        <StatBadge label="GPA" value={gpa.toFixed(2)} />
+      <div className="student-card__badges">
+        <StatBadge label="GPA" value={Number(gpa).toFixed(2)} />
       </div>
 
       <div>
-        <p className="courses-section-label">Enrolled Courses</p>
-        <div className="course-tags">
+        <p className="student-card__courses-title">Enrolled Courses</p>
+        <div className="student-card__courses">
           {courses.map((course) => (
             <CourseTag
-              key={course.code}
-              courseName={`${course.code} - ${course.title}`}
+              key={course.courseName}
+              courseName={course.courseName}
               color={course.color}
             />
           ))}
         </div>
       </div>
+
+      <div className="student-card__footer">
+        <button
+          type="button"
+          className="btn-danger"
+          onClick={() => removeStudent(id)}
+        >
+          Remove Student
+        </button>
+      </div>
     </article>
   );
 }
+
+export default StudentCard;

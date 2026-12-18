@@ -1,15 +1,27 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import PropTypes from "prop-types";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+
+export type ThemeMode = "light" | "dark";
+
+interface ThemeContextValue {
+  theme: ThemeMode;
+  toggleTheme: () => void;
+}
 
 const THEME_STORAGE_KEY = "student_dashboard_theme";
 
-export const ThemeContext = createContext({
+export const ThemeContext = createContext<ThemeContextValue>({
   theme: "light",
   toggleTheme: () => {},
 });
 
-export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(() => {
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [theme, setTheme] = useState<ThemeMode>(() => {
     try {
       const saved = localStorage.getItem(THEME_STORAGE_KEY);
       return saved === "dark" ? "dark" : "light";
@@ -23,7 +35,7 @@ export function ThemeProvider({ children }) {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
-     
+      // Ignore storage errors
     }
   }, [theme]);
 
@@ -38,10 +50,6 @@ export function ThemeProvider({ children }) {
   );
 }
 
-ThemeProvider.propTypes = {
-  children: PropTypes.node.isRequired,
-};
-
-export function useTheme() {
+export function useTheme(): ThemeContextValue {
   return useContext(ThemeContext);
 }

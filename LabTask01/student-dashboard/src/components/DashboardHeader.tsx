@@ -1,45 +1,42 @@
-export interface NavItem {
-  label: string;
-  href: string;
-}
+import { useTheme } from "../context/ThemeContext";
+import type { NavLinkItem } from "../types/student";
 
-export interface DashboardHeaderProps {
+interface DashboardHeaderProps {
   title: string;
   tagline: string;
-  navItems: NavItem[];
-  favoritesCount: number;
+  navLinks: NavLinkItem[];
 }
 
-export default function DashboardHeader({
-  title,
-  tagline,
-  navItems,
-  favoritesCount,
-}: DashboardHeaderProps) {
+function DashboardHeader({ title, tagline, navLinks }: DashboardHeaderProps) {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <header className="dashboard-header">
       <div>
-        <h1 className="header-title">{title}</h1>
-        <p className="header-tagline">{tagline}</p>
+        <h1 className="dashboard-header__title">{title}</h1>
+        <p className="dashboard-header__tagline">{tagline}</p>
       </div>
 
-      <div className="header-right">
-        <nav aria-label="Main Navigation">
-          <ul className="nav-list">
-            {navItems.map((item) => (
-              <li key={item.label}>
-                <a href={item.href} className="nav-link">
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <div className="dashboard-header__actions">
+        <nav className="dashboard-header__nav" aria-label="Dashboard Navigation">
+          {navLinks.map((item) => (
+            <a key={item.label} href={item.href} className="dashboard-header__link">
+              {item.label}
+            </a>
+          ))}
         </nav>
 
-        <span className="favorites-pill" aria-live="polite">
-          ♥ Favorites: <strong>{favoritesCount}</strong>
-        </span>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="theme-toggle-btn"
+          aria-pressed={theme === "dark"}
+        >
+          {theme === "light" ? "Dark Mode" : "Light Mode"}
+        </button>
       </div>
     </header>
   );
 }
+
+export default DashboardHeader;

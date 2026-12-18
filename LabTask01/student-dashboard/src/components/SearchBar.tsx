@@ -1,43 +1,24 @@
-"use client";
+// src/components/SearchBar.tsx
+import { useStudents } from "../context/StudentContext";
 
-export interface SearchBarProps {
-  query: string;
-  onQueryChange: (value: string) => void;
-  selectedMajor: string;
-  onMajorChange: (major: string) => void;
-  majors: string[];
-}
+function SearchBar() {
+  const { searchQuery, setSearchQuery } = useStudents();
 
-export default function SearchBar({
-  query,
-  onQueryChange,
-  selectedMajor,
-  onMajorChange,
-  majors,
-}: SearchBarProps) {
   return (
-    <div className="search-controls">
+    <div className="control-group">
+      <label htmlFor="student-search" className="control-label">
+        Search Students
+      </label>
       <input
-        type="text"
-        className="search-input"
-        placeholder="Search by student name or major..."
-        value={query}
-        onChange={(e) => onQueryChange(e.target.value)}
-        aria-label="Search students by name or major"
+        id="student-search"
+        type="search"
+        className="control-input"
+        placeholder="Search by name, ID, major, or course..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
       />
-
-      <select
-        className="major-select"
-        value={selectedMajor}
-        onChange={(e) => onMajorChange(e.target.value)}
-        aria-label="Filter by major"
-      >
-        {majors.map((major) => (
-          <option key={major} value={major}>
-            {major === "All" ? "All Majors" : major}
-          </option>
-        ))}
-      </select>
     </div>
   );
 }
+
+export default SearchBar;
