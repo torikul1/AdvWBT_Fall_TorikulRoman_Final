@@ -35,7 +35,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
-      // Ignore storage errors
+    
     }
   }, [theme]);
 
